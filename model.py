@@ -1,6 +1,6 @@
 from extension import db
-
-class Detail(db.Model):
+from flask_login import UserMixin
+class Detail(db.Model,UserMixin):
     id=db.Column(db.Integer,primary_key=True)
     name=db.Column(db.String(100), nullable=True)
     email=db.Column(db.String(100),unique=True)
